@@ -1,0 +1,38 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: zoom
+spec:
+  extends: testing
+  source:
+    resolver: homebrew
+    cask: zoom-for-it-admins
+  application:
+    bundle_id: us.zoom.xos
+    version_key: CFBundleVersion
+  signatures:
+    - signer: apple:developer-id:BJ4HAAB9B3
+  destinations:
+    munki:
+      pkginfo:
+        name: Zoom
+        display_name: Zoom Workplace
+        description: Join meetings, chat and share your screen.
+        category: Communication
+---
+apiVersion: stemma/v1alpha1
+kind: WindowsSoftware
+metadata:
+  name: zoom
+spec:
+  source:
+    resolver: winget
+    package: Zoom.Zoom
+    architecture: x64
+    scope: machine
+    installer_type: msi
+  # Zoom.exe is archived in zoombin.7z. This MSI entry carries its four-part version.
+  version_file: CustomAction.dll
+  signatures:
+    - signer: authenticode:dabb2081eb1d52bf60d812d955f60279629167729ab8fd13708b0f66502e4795

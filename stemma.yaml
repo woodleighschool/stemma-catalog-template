@@ -1,0 +1,23 @@
+---
+apiVersion: stemma/v1alpha1
+kind: Project
+metadata:
+  name: software-catalog
+spec:
+  imports:
+    - software/**/*.yaml
+  plugins:
+    downloads:
+      image: ghcr.io/woodleighschool/stemma-plugins/downloads:0.4.0@sha256:9180b2c796e3fefd8918fbabe9e4b695fc8b501f6f0b4524f2eca51ddc86d088
+  components:
+    testing:
+      destinations:
+        munki:
+          pkginfo:
+            catalogs:
+              - testing
+  destinations:
+    munki:
+      operation: munki
+      config:
+        path: munki-repo

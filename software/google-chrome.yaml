@@ -1,0 +1,20 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: google-chrome
+spec:
+  extends: testing
+  source:
+    url: https://dl.google.com/dl/chrome/mac/universal/stable/gcem/GoogleChrome.pkg
+  application:
+    bundle_id: com.google.Chrome
+  signatures:
+    - signer: apple:developer-id:EQHXZ8M8AV
+  destinations:
+    munki:
+      pkginfo:
+        name: GoogleChrome
+        display_name: Google Chrome
+        description: Browse the web and sync bookmarks, passwords and tabs across devices.
+        category: Browsers

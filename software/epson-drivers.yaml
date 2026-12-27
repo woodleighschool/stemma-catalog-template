@@ -1,0 +1,29 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: epson-drivers
+spec:
+  extends: testing
+  source:
+    resolver: epson
+    device_id: AM-C6000 Series
+    os: MAC26
+    region: GB
+    cti: "2001"
+  package_path: EPSON Printer.pkg
+  signatures:
+    - signer: apple:developer-id:TXAEAV5RN4
+  destinations:
+    munki:
+      pkginfo:
+        name: EpsonAMC6000Driver
+        display_name: Epson AM-C6000 Series Printer Driver
+        description: Print to Epson AM-C6000 Series printers.
+        category: Printing
+        version: "{{ evidence.source.version }}"
+        installs:
+          - type: bundle
+            path: /Library/Printers/EPSON/InkjetPrinter2/SupportPrinters/AM-C6000 Series.data
+            CFBundleIdentifier: com.epson.ijprinter.data.AM-C6000 Series
+            CFBundleShortVersionString: "{{ evidence.source.version }}"

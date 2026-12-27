@@ -1,0 +1,7 @@
+.stemma/
+munki-repo/
+.env
+.env.*
+.mise.local.toml
+.mise.local.lock
+.DS_Store

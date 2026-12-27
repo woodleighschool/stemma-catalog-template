@@ -1,0 +1,39 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: microsoft-office
+spec:
+  extends: testing
+  source:
+    resolver: homebrew
+    cask: microsoft-office
+  # Word supplies the suite version and minimum macOS. Detect each core app separately.
+  application: &word
+    bundle_id: com.microsoft.Word
+  subjects:
+    excel:
+      bundle_id: com.microsoft.Excel
+    onenote:
+      bundle_id: com.microsoft.onenote.mac
+    outlook:
+      bundle_id: com.microsoft.Outlook
+    powerpoint:
+      bundle_id: com.microsoft.Powerpoint
+    word: *word
+  signatures:
+    - signer: apple:developer-id:UBF8T346G9
+  destinations:
+    munki:
+      pkginfo:
+        name: MicrosoftOffice
+        display_name: Microsoft Office
+        description: Work with Word, Excel, PowerPoint, OneNote and Outlook.
+        category: Productivity
+        installs:
+          - "{{ facts.excel }}"
+          - "{{ facts.onenote }}"
+          - "{{ facts.outlook }}"
+          - "{{ facts.powerpoint }}"
+          - "{{ facts.word }}"
+        uninstallable: false

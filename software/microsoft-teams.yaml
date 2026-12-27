@@ -1,0 +1,22 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: microsoft-teams
+spec:
+  extends: testing
+  source:
+    resolver: homebrew
+    cask: microsoft-teams
+  application:
+    bundle_id: com.microsoft.teams2
+  signatures:
+    - signer: apple:developer-id:UBF8T346G9
+  destinations:
+    munki:
+      pkginfo:
+        name: MicrosoftTeams
+        display_name: Microsoft Teams
+        description: Chat, meet and work together in channels.
+        category: Communication
+        uninstallable: false

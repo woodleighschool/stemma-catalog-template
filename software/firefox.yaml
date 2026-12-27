@@ -1,0 +1,22 @@
+---
+apiVersion: stemma/v1alpha1
+kind: MacSoftware
+metadata:
+  name: firefox
+spec:
+  extends: testing
+  source:
+    resolver: homebrew
+    cask: firefox
+    language: en-GB
+  application:
+    bundle_id: org.mozilla.firefox
+  signatures:
+    - signer: apple:developer-id:43AQ936H96
+  destinations:
+    munki:
+      pkginfo:
+        name: Firefox
+        display_name: Mozilla Firefox
+        description: Browse the web with tracking protection and private windows.
+        category: Browsers
